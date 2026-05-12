@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Login Monitoring</title>
+
+    <style>
+
+        body{
+            background:#020617;
+            color:white;
+            font-family:Arial;
+            margin:0;
+            padding:0;
+        }
+
+        .container{
+            width:95%;
+            margin:auto;
+            margin-top:40px;
+        }
+
+        h1{
+            color:#38bdf8;
+            margin-bottom:25px;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            background:#111827;
+            border-radius:12px;
+            overflow:hidden;
+        }
+
+        th{
+            background:#1e293b;
+            color:#38bdf8;
+            padding:15px;
+        }
+
+        td{
+            padding:14px;
+            border-bottom:1px solid #1e293b;
+        }
+
+        tr:hover{
+            background:#1e293b;
+        }
+
+        .success{
+            color:#22c55e;
+            font-weight:bold;
+        }
+
+        .failed{
+            color:#ef4444;
+            font-weight:bold;
+        }
+
+        .back{
+            display:inline-block;
+            margin-top:25px;
+            padding:12px 18px;
+            background:#2563eb;
+            color:white;
+            text-decoration:none;
+            border-radius:8px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>
+            🌍 Login Monitoring Center
+        </h1>
+
+        <table>
+
+            <tr>
+                <th>User</th>
+                <th>IP</th>
+                <th>Device</th>
+                <th>Location</th>
+                <th>Status</th>
+                <th>Time</th>
+            </tr>
+
+            {% for log in logs %}
+
+            <tr>
+
+                <td>{{ log[0] }}</td>
+
+                <td>{{ log[1] }}</td>
+
+                <td>{{ log[2] }}</td>
+
+                <td>{{ log[3] }}</td>
+
+                <td>
+
+                    {% if log[4] == "SUCCESS" %}
+
+                        <span class="success">
+                            SUCCESS
+                        </span>
+
+                    {% else %}
+
+                        <span class="failed">
+                            FAILED
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+                <td>{{ log[6] }}</td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+        <a href="/dashboard" class="back">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+</body>
+
+</html>

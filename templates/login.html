@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CyberShield Secure Access</title>
+
+    <style>
+
+        body{
+            margin:0;
+            padding:0;
+            font-family:Arial, sans-serif;
+            background:#020617;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+            color:white;
+        }
+
+        .container{
+            width:900px;
+            height:520px;
+            background:#0f172a;
+            border-radius:20px;
+            overflow:hidden;
+            display:flex;
+            box-shadow:0 0 25px rgba(0,0,0,0.5);
+        }
+
+        .left{
+            width:50%;
+            background:linear-gradient(135deg,#0f172a,#1e293b);
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+            align-items:center;
+            padding:40px;
+            text-align:center;
+        }
+
+        .left h1{
+            font-size:38px;
+            color:#38bdf8;
+            margin-bottom:20px;
+        }
+
+        .left p{
+            color:#cbd5e1;
+            line-height:1.7;
+        }
+
+        .shield{
+            font-size:70px;
+            margin-bottom:20px;
+        }
+
+        .right{
+            width:50%;
+            background:#111827;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .login-box{
+            width:80%;
+        }
+
+        .login-box h2{
+            text-align:center;
+            margin-bottom:30px;
+            color:#38bdf8;
+        }
+
+        input{
+            width:100%;
+            padding:14px;
+            margin-bottom:18px;
+            border:none;
+            border-radius:8px;
+            background:#1e293b;
+            color:white;
+            font-size:15px;
+        }
+
+        input:focus{
+            outline:none;
+            border:1px solid #38bdf8;
+        }
+
+        button{
+            width:100%;
+            padding:14px;
+            background:#2563eb;
+            color:white;
+            border:none;
+            border-radius:8px;
+            font-size:16px;
+            font-weight:bold;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        button:hover{
+            background:#1d4ed8;
+        }
+
+        .error{
+            background:#7f1d1d;
+            color:#fecaca;
+            padding:10px;
+            border-radius:8px;
+            margin-bottom:15px;
+            text-align:center;
+        }
+
+        .otp-box{
+            background:#1e293b;
+            padding:12px;
+            border-radius:8px;
+            text-align:center;
+            margin-bottom:15px;
+            color:#facc15;
+            font-weight:bold;
+        }
+
+        .links{
+            text-align:center;
+            margin-top:20px;
+        }
+
+        .links a{
+            color:#38bdf8;
+            text-decoration:none;
+            margin:0 10px;
+        }
+
+        .security-status{
+            margin-top:25px;
+            color:#22c55e;
+            font-weight:bold;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="left">
+
+        <div class="shield">🛡</div>
+
+        <h1>CyberShield</h1>
+
+        <p>
+            AI-powered suspicious login detection and
+            cybersecurity monitoring system with OTP verification,
+            IP tracking, device analysis, and real-time threat alerts.
+        </p>
+
+        <div class="security-status">
+            ● SYSTEM SECURE
+        </div>
+
+    </div>
+
+    <div class="right">
+
+        <div class="login-box">
+
+            <h2>Secure Access Portal</h2>
+
+            {% if otp_required %}
+                <div class="otp-box">
+                    🔐 Suspicious login detected.<br>
+                    Enter OTP sent to your email.
+                </div>
+            {% endif %}
+
+            {% if error %}
+                <div class="error">
+                    {{ error }}
+                </div>
+            {% endif %}
+
+            <form method="POST" action="/login">
+
+                {% if not otp_required %}
+                    <input name="email" placeholder="Email Address" required>
+
+                    <input type="password"
+                           name="password"
+                           placeholder="Password"
+                           required>
+                {% endif %}
+
+                {% if otp_required %}
+                    <input type="text"
+                           name="otp"
+                           placeholder="Enter OTP"
+                           required>
+                {% endif %}
+
+                <button>
+
+                    {% if otp_required %}
+                        Verify OTP
+                    {% else %}
+                        Login Securely
+                    {% endif %}
+
+                </button>
+
+            </form>
+
+            <div class="links">
+                <a href="/signup">Create Account</a>
+                <a href="/admin">Admin Panel</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>CyberShield Dashboard</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:Arial, sans-serif;
+            background:#020617;
+            color:white;
+        }
+
+        /* NAVBAR */
+
+        .navbar{
+            width:100%;
+            background:#0f172a;
+            padding:18px 35px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            border-bottom:2px solid #1e293b;
+            position:sticky;
+            top:0;
+            z-index:100;
+        }
+
+        .logo{
+            font-size:28px;
+            font-weight:bold;
+            color:#38bdf8;
+        }
+
+        .nav-right{
+            display:flex;
+            gap:15px;
+        }
+
+        .nav-btn{
+            text-decoration:none;
+            padding:11px 18px;
+            border-radius:8px;
+            font-weight:bold;
+            transition:0.3s;
+        }
+
+        .admin-btn{
+            background:#2563eb;
+            color:white;
+        }
+
+        .admin-btn:hover{
+            background:#1d4ed8;
+        }
+
+        .logout-btn{
+            background:#ef4444;
+            color:white;
+        }
+
+        .logout-btn:hover{
+            background:#dc2626;
+        }
+
+        /* HERO */
+
+        .hero{
+            width:90%;
+            margin:auto;
+            margin-top:35px;
+            background:linear-gradient(135deg,#0f172a,#111827);
+            border-radius:18px;
+            padding:40px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            box-shadow:0 0 25px rgba(0,0,0,0.4);
+        }
+
+        .hero-left h1{
+            font-size:42px;
+            color:#22c55e;
+            margin-bottom:15px;
+        }
+
+        .hero-left p{
+            color:#cbd5e1;
+            line-height:1.7;
+            font-size:17px;
+        }
+
+        .hero-right{
+            font-size:90px;
+        }
+
+        /* STATS */
+
+        .stats{
+            width:90%;
+            margin:auto;
+            margin-top:30px;
+
+            display:grid;
+
+            grid-template-columns:
+            repeat(auto-fit,minmax(220px,1fr));
+
+            gap:22px;
+        }
+
+        .card-link{
+            text-decoration:none;
+            color:white;
+        }
+
+        .card{
+            background:#111827;
+            padding:28px;
+            border-radius:16px;
+            transition:0.3s;
+            box-shadow:0 0 15px rgba(0,0,0,0.35);
+            border:1px solid #1e293b;
+        }
+
+        .card:hover{
+            transform:translateY(-8px);
+            border-color:#38bdf8;
+            box-shadow:0 0 20px rgba(56,189,248,0.25);
+        }
+
+        .card h3{
+            color:#38bdf8;
+            margin-bottom:15px;
+            font-size:24px;
+        }
+
+        .card p{
+            font-size:18px;
+            line-height:1.6;
+        }
+
+        .green{
+            color:#22c55e;
+            font-weight:bold;
+        }
+
+        .red{
+            color:#ef4444;
+            font-weight:bold;
+        }
+
+        .yellow{
+            color:#facc15;
+            font-weight:bold;
+        }
+
+        .card small{
+            display:block;
+            margin-top:18px;
+            color:#94a3b8;
+            font-size:13px;
+        }
+
+        /* ACTIVITY SECTION */
+
+        .activity{
+            width:90%;
+            margin:auto;
+            margin-top:35px;
+            margin-bottom:40px;
+            background:#111827;
+            padding:30px;
+            border-radius:18px;
+            box-shadow:0 0 20px rgba(0,0,0,0.35);
+        }
+
+        .activity h2{
+            color:#38bdf8;
+            margin-bottom:20px;
+        }
+
+        .activity-box{
+            display:flex;
+            flex-direction:column;
+            gap:15px;
+        }
+
+        .activity-item{
+            background:#1e293b;
+            padding:18px;
+            border-radius:10px;
+            border-left:5px solid #22c55e;
+        }
+
+        .activity-item.red-border{
+            border-left:5px solid #ef4444;
+        }
+
+        .activity-item p{
+            color:#cbd5e1;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <div class="navbar">
+
+        <div class="logo">
+            🛡 CyberShield Security
+        </div>
+
+        <div class="nav-right">
+
+            <a class="nav-btn admin-btn"
+               href="/admin">
+
+               Admin Panel
+
+            </a>
+
+            <a class="nav-btn logout-btn"
+               href="/logout">
+
+               Logout
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- HERO SECTION -->
+
+    <div class="hero">
+
+        <div class="hero-left">
+
+            <h1>
+                Welcome, {{ user }}
+            </h1>
+
+            <p>
+
+                Your account is protected by
+                AI-powered suspicious login detection,
+                real-time monitoring,
+                OTP verification,
+                and cybersecurity threat analysis.
+
+            </p>
+
+        </div>
+
+        <div class="hero-right">
+            🔐
+        </div>
+
+    </div>
+
+
+    <!-- CARDS -->
+
+    <div class="stats">
+
+        <!-- SECURITY STATUS -->
+
+        <a href="/security-status" class="card-link">
+
+            <div class="card">
+
+                <h3>🛡 Security Status</h3>
+
+                <p class="green">
+                    SYSTEM PROTECTED
+                </p>
+
+                <small>
+                    View live security protection status
+                </small>
+
+            </div>
+
+        </a>
+
+
+        <!-- LOGIN MONITORING -->
+
+        <a href="/login-monitoring" class="card-link">
+
+            <div class="card">
+
+                <h3>🌍 Login Monitoring</h3>
+
+                <p>
+                    IP and location tracking active
+                </p>
+
+                <small>
+                    Monitor login attempts and devices
+                </small>
+
+            </div>
+
+        </a>
+
+
+        <!-- OTP ALERTS -->
+
+        <a href="/otp-test" class="card-link">
+
+            <div class="card">
+
+                <h3>📧 OTP Alerts</h3>
+
+                <p class="yellow">
+                    Email Verification Active
+                </p>
+
+                <small>
+                    Send and test OTP verification emails
+                </small>
+
+            </div>
+
+        </a>
+
+
+        <!-- THREAT DETECTION -->
+
+        <a href="/threat-detection" class="card-link">
+
+            <div class="card">
+
+                <h3>⚠ Threat Detection</h3>
+
+                <p class="red">
+                    AI Threat Detection Enabled
+                </p>
+
+                <small>
+                    Analyze suspicious login activity
+                </small>
+
+            </div>
+
+        </a>
+
+    </div>
+
+
+    <!-- ACTIVITY -->
+
+    <div class="activity">
+
+        <h2>
+            📊 Security Activity Center
+        </h2>
+
+        <div class="activity-box">
+
+            <div class="activity-item">
+
+                <p>
+                    ✅ Your account security monitoring
+                    is currently active.
+                </p>
+
+            </div>
+
+            <div class="activity-item">
+
+                <p>
+                    🌍 IP tracking and device monitoring
+                    are enabled successfully.
+                </p>
+
+            </div>
+
+            <div class="activity-item red-border">
+
+                <p>
+                    ⚠ Suspicious login attempts
+                    will trigger OTP verification alerts.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

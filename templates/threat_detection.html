@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>AI Threat Detection</title>
+
+    <style>
+
+        body{
+            background:#020617;
+            color:white;
+            font-family:Arial;
+            margin:0;
+            padding:0;
+        }
+
+        .container{
+            width:90%;
+            margin:auto;
+            margin-top:40px;
+        }
+
+        h1{
+            color:#ef4444;
+            margin-bottom:30px;
+        }
+
+        .threat-box{
+            background:#111827;
+            padding:30px;
+            border-radius:15px;
+            margin-bottom:25px;
+            border-left:5px solid #ef4444;
+            transition:0.3s;
+        }
+
+        .threat-box:hover{
+            transform:translateY(-5px);
+            box-shadow:0 0 20px rgba(239,68,68,0.2);
+        }
+
+        .threat-box h2{
+            color:#f87171;
+            margin-bottom:15px;
+        }
+
+        .threat-box p{
+            color:#cbd5e1;
+            line-height:1.7;
+        }
+
+        .btn{
+            display:inline-block;
+            margin-top:20px;
+            padding:12px 18px;
+            background:#ef4444;
+            color:white;
+            text-decoration:none;
+            border-radius:8px;
+            font-weight:bold;
+            transition:0.3s;
+        }
+
+        .btn:hover{
+            background:#dc2626;
+        }
+
+        .safe{
+            background:#14532d;
+            padding:15px;
+            border-radius:10px;
+            margin-top:15px;
+            color:#bbf7d0;
+            font-weight:bold;
+        }
+
+        .back{
+            display:inline-block;
+            margin-top:25px;
+            padding:12px 18px;
+            background:#2563eb;
+            color:white;
+            text-decoration:none;
+            border-radius:8px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>
+            ⚠ AI Threat Detection Center
+        </h1>
+
+        <!-- LOGIN DETECTION -->
+
+        <div class="threat-box">
+
+            <h2>
+                🚨 Suspicious Login Detection
+            </h2>
+
+            <p>
+
+                The system analyzes unusual login behavior,
+                IP changes, location changes,
+                and unknown devices.
+
+            </p>
+
+            <div class="safe">
+                ● Live Threat Monitoring Active
+            </div>
+
+            <a href="/login-monitoring"
+               class="btn">
+
+               View Login Threats
+
+            </a>
+
+        </div>
+
+
+        <!-- DEVICE MONITORING -->
+
+        <div class="threat-box">
+
+            <h2>
+                💻 Device Monitoring
+            </h2>
+
+            <p>
+
+                New browser fingerprints and devices
+                are automatically flagged for verification.
+
+            </p>
+
+            <div class="safe">
+                ● Device Analysis Running
+            </div>
+
+            <a href="/security-status"
+               class="btn">
+
+               Open Device Security
+
+            </a>
+
+        </div>
+
+
+        <!-- AI RISK SCORE -->
+
+        <div class="threat-box">
+
+            <h2>
+                🤖 AI Risk Scoring
+            </h2>
+
+            <p>
+
+                CyberShield calculates risk scores
+                to identify high-risk login attempts.
+
+            </p>
+
+            <div class="safe">
+                ● AI Risk Engine Enabled
+            </div>
+
+            <a href="/admin"
+               class="btn">
+
+               Analyze Threat Logs
+
+            </a>
+
+        </div>
+
+        <a href="/dashboard"
+           class="back">
+
+           ← Back to Dashboard
+
+        </a>
+
+    </div>
+
+</body>
+
+</html>
